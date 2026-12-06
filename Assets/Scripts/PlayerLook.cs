@@ -1,10 +1,12 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+
 public class PlayerLook : MonoBehaviour
 {
+    public Transform spine;
     public float mouseSensitivity=15f;
-    public Transform cam;
+    public Camera cam;
 
     private float xRotation = 0f;
     private Vector2 lookInput;
@@ -18,6 +20,12 @@ public class PlayerLook : MonoBehaviour
     private void FixedUpdate()
     {
         HandleMouseLook();
+    }
+
+    private void LateUpdate()
+    {
+        float newRot = Mathf.Clamp(xRotation, -50f, 50f);
+        spine.localRotation = Quaternion.Euler(newRot, 0f, 0f);
     }
 
     public void OnLook(InputValue value)
@@ -34,7 +42,9 @@ public class PlayerLook : MonoBehaviour
             xRotation -= mouseY;
             xRotation = Mathf.Clamp(xRotation, -80f, 80f);
 
-            cam.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
+            
+            cam.transform.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
+            
             transform.Rotate(Vector3.up * mouseX);
         }
         

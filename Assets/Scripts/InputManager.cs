@@ -3,7 +3,9 @@ using UnityEngine.InputSystem;
 
 public class InputManager : MonoBehaviour
 {
-    public float moveSpeed = 5f;
+    public float defaultMoveSpeed = 1f;
+    public float sprintSpeed = 2f;
+    public float moveSpeed = 1f;
     public float jumpForce = 5f;
 
     public Transform groundCheck;
@@ -13,8 +15,17 @@ public class InputManager : MonoBehaviour
     public Rigidbody rb;
     public Vector2 moveInput;
     public bool isGrounded;
-    private bool isSprinting;
-    private bool crouching;
+    public bool isSprinting;
+    public bool crouching;
+    public bool isWalking;
+    public bool isWalkingBack;
+    public bool isStRight;
+    public bool isStLeft;
+    public bool isJump;
+    public bool isSprintingBack;
+
+    public Animator animator;
+
 
     //inputactions from the action map
     public PlayerInput playerInput;
@@ -35,9 +46,125 @@ public class InputManager : MonoBehaviour
         if (rb.linearVelocity.x == 0 && rb.linearVelocity.z == 0 && isSprinting)
         {
             isSprinting = false;
-            moveSpeed = 5f;
+            moveSpeed = defaultMoveSpeed;
+        }
+        if(rb.linearVelocity.x != 0 && rb.linearVelocity.z != 0)
+        {
+            if (moveInput.y==1)
+            {
+                isWalking = true;
+
+            }
+            if (Input.GetKeyDown(KeyCode.S))
+            {
+                isWalkingBack = true;
+                if (isSprinting)
+                {
+                    isSprintingBack = true;
+                }
+            }
+            else if (Input.GetKeyDown(KeyCode.D))
+            {
+                isStRight = true;
+                isSprinting = false;
+                moveSpeed = defaultMoveSpeed;
+            }
+            else if (Input.GetKeyDown(KeyCode.A))
+            {
+                isStLeft = true;
+                isSprinting = false;
+                moveSpeed = defaultMoveSpeed;
+            }
+            else
+            {
+                isWalkingBack = false;
+                isStLeft = false;
+                isStRight = false;
+            }
+        }
+        else
+        {
+            isWalkingBack = false;
+            isStLeft = false;
+            isStRight = false;
+            isWalking = false;
+        }
+        if (rb.linearVelocity.y > 0)
+        {
+            isJump = true;
+        }
+        else
+        {
+            isJump = false;
         }
     }
+    private void LateUpdate()
+    {
+        //this is gonna be so unoptimised.....
+        if (isWalking)
+        {
+            animator.SetBool("isWalking", true);
+        }
+        if (!isWalking)
+        {
+            animator.SetBool("isWalking", false);
+        }
+
+        if (isWalkingBack)
+        {
+            animator.SetBool("isWalkingBack", true);
+        }
+        if (!isWalkingBack)
+        {
+            animator.SetBool("isWalkingBack", false);
+        }
+
+        if (isSprinting)
+        {
+            animator.SetBool("isRunning", true);
+        }
+        if (!isSprinting)
+        {
+            animator.SetBool("isRunning", false);
+        }
+
+        if (isSprinting && moveInput.y==-1)
+        {
+            animator.SetBool("isRunningBack", true);
+        }
+        if (moveInput.y != -1)
+        {
+            animator.SetBool("isRunningBack", false);
+        }
+
+        if (isJump)
+        {
+            animator.SetBool("isJumping", true);
+        }
+        if (!isJump)
+        {
+            animator.SetBool("isJumping", false);
+        }
+
+        if (moveInput.x==-1)
+        {
+            animator.SetBool("strafeLeft", true);
+        }
+        if (moveInput.x!=-1)
+        {
+            animator.SetBool("strafeLeft", false);
+        }
+
+        if (moveInput.x == 1)
+        {
+            animator.SetBool("strafeRight", true);
+        }
+        if (moveInput.x != 1)
+        {
+            animator.SetBool("strafeRight", false);
+        }
+    }
+
 
     //physics related stuff like player movement into fixedupdate
     private void FixedUpdate()
@@ -70,11 +197,11 @@ public class InputManager : MonoBehaviour
 
             if (isSprinting && !crouching)
             {
-                moveSpeed = 8f;
+                moveSpeed = sprintSpeed;
             }
             else if (!crouching)
             {
-                moveSpeed = 5f;
+                moveSpeed = defaultMoveSpeed;
             }
         }
         
@@ -88,7 +215,7 @@ public class InputManager : MonoBehaviour
         if (crouching)
         {
             transform.localScale = new Vector3(transform.localScale.x, 0.5f, transform.localScale.z);
-            moveSpeed = 3.5f;
+            moveSpeed = defaultMoveSpeed-0.5f;
             if (isSprinting)
             {
                 isSprinting = false;
@@ -97,7 +224,7 @@ public class InputManager : MonoBehaviour
         else
         {
             transform.localScale = new Vector3(transform.localScale.x, 1f, transform.localScale.z);
-            moveSpeed = 5f;
+            moveSpeed = defaultMoveSpeed;
         }
     }
 

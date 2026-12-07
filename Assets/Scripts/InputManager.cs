@@ -15,7 +15,7 @@ public class InputManager : MonoBehaviour
     public Rigidbody rb;
     public Vector2 moveInput;
     public bool isGrounded;
-    public bool isSprinting;
+    public bool isSprinting=true;
     public bool crouching;
     public bool isWalking;
     public bool isWalkingBack;
@@ -48,6 +48,10 @@ public class InputManager : MonoBehaviour
             isSprinting = false;
             moveSpeed = defaultMoveSpeed;
         }
+        if(moveInput.x==0 && moveInput.y==0)
+        {
+            isWalking = false;
+        }
         if(rb.linearVelocity.x != 0 && rb.linearVelocity.z != 0)
         {
             if (moveInput.y==1)
@@ -55,7 +59,7 @@ public class InputManager : MonoBehaviour
                 isWalking = true;
 
             }
-            if (Input.GetKeyDown(KeyCode.S))
+            if (moveInput.y==-1)
             {
                 isWalkingBack = true;
                 if (isSprinting)
@@ -63,20 +67,19 @@ public class InputManager : MonoBehaviour
                     isSprintingBack = true;
                 }
             }
-            else if (Input.GetKeyDown(KeyCode.D))
+            else if (moveInput.x==1)
             {
                 isStRight = true;
-                isSprinting = false;
-                moveSpeed = defaultMoveSpeed;
+                
             }
-            else if (Input.GetKeyDown(KeyCode.A))
+            else if (moveInput.x==-1)
             {
                 isStLeft = true;
-                isSprinting = false;
-                moveSpeed = defaultMoveSpeed;
+                
             }
             else
             {
+                isSprintingBack = false;
                 isWalkingBack = false;
                 isStLeft = false;
                 isStRight = false;
@@ -84,12 +87,13 @@ public class InputManager : MonoBehaviour
         }
         else
         {
+            isSprintingBack = false;
             isWalkingBack = false;
             isStLeft = false;
             isStRight = false;
             isWalking = false;
         }
-        if (rb.linearVelocity.y > 0)
+        if (rb.linearVelocity.y > 0.5f)
         {
             isJump = true;
         }

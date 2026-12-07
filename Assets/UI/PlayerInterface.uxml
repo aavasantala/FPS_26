@@ -1,0 +1,10 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/PlayerInterface.uss?fileID=7433441132597879392&amp;guid=9fea56de2aa6458418458d3b26cd12a2&amp;type=3#PlayerInterface"/>
+    <ui:VisualElement style="flex-grow: 1; position: absolute; height: 512px; width: 140px; top: 532px; left: 38px;">
+        <ui:Image source="project://database/Assets/Samples/Vivox/16.13.0/Chat%20Channel%20Sample/Assets/ChatChannelSample/Textures/UI/Shared/panelSmallHeading.png?fileID=21300000&amp;guid=5555c6f35ca2d41e18c2868e6ac22d34&amp;type=3#panelSmallHeading" picking-mode="Ignore" scale-mode="StretchToFill" tint-color="rgb(255, 255, 255)" style="height: 399px; width: 49px; position: absolute; top: 93px; left: 54px;"/>
+        <ui:Image source="project://database/Assets/UI/UIBundleFree/PastelUIFree.png?fileID=-1410240194&amp;guid=eb8a35fb13fc25f44a8e56714a4f3fc9&amp;type=3#PastelUIFree_88" picking-mode="Ignore" scale-mode="StretchToFill" name="Health" style="height: 401px; width: 49px; position: absolute; top: 91px; left: 54px; scale: 1 1; transform-origin: bottom;"/>
+        <ui:Image source="project://database/Assets/UI/Heart%20and%20health%20bars/healthbar/standard/vertical/no-heart-standard-vertical-empty-1.png?fileID=2800000&amp;guid=4a41979cc7e2cff4d9e1d824774b54f4&amp;type=3#no-heart-standard-vertical-empty-1" picking-mode="Ignore" style="height: 512px; width: 152px; position: absolute;">
+            <ui:Image source="project://database/Assets/UI/Heart%20and%20health%20bars/heart.blink.gif?fileID=2800000&amp;guid=996e4309e44108d44a69672431f7e759&amp;type=3#heart.blink" style="height: 77px; position: absolute; width: 79px; top: 48px; left: 37px;"/>
+        </ui:Image>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,6 +1,8 @@
+using TMPro;
 using UnityEngine;
+using Photon.Pun;
 
-public class PlayerStats : MonoBehaviour
+public class PlayerStats : MonoBehaviourPun
 {
     [SerializeField]
     private float health;
@@ -9,9 +11,22 @@ public class PlayerStats : MonoBehaviour
     [SerializeField]
     UIChange change;
 
+
+    [PunRPC]
+    public void RPC_TakeDamage(int damage)
+    {
+        health = Mathf.Max(0, health -= damage);
+        change.OnHealthChange(health);
+    }
+
     // Update is called once per frame
     void Update()
     {
+        if (!photonView.IsMine)
+        {
+            return;
+        }
+
         if (health <= 0)
         {
             health = 0f;
@@ -21,6 +36,7 @@ public class PlayerStats : MonoBehaviour
         if (health != healthBefore)
         {
             change.OnHealthChange(health);
+
         }
         healthBefore = health;
     }
@@ -38,8 +54,23 @@ public class PlayerStats : MonoBehaviour
         Application.Quit();
     }
 
-    public void HitPlayer(float damage)
+
+    private void OnCollisionEnter(Collision collision)
     {
-        health = health - damage;
+        if (collision.gameObject.CompareTag("exp"))
+        {
+            transform.GetComponent<PhotonView>().RPC("RPC_TakeDamage",RpcTarget.All, 20);
+        }
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.CompareTag("exp"))
+        {
+            if (photonView.IsMine)
+            {
+                RPC_TakeDamage(20);
+            }
+        }
     }
 }

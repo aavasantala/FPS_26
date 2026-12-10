@@ -1,5 +1,9 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using static Unity.VisualScripting.Member;
+using Unity.Netcode;
+using System.ComponentModel;
+using System;
 
 public class InputManager : MonoBehaviour
 {
@@ -24,14 +28,23 @@ public class InputManager : MonoBehaviour
     public bool isJump;
     public bool isSprintingBack;
 
+
+    public AudioClip plop1;
+    public AudioClip plop2;
+    public AudioClip plop3;
+    public float timer = 0;
+    public AudioClip[] plops;
+
     public Animator animator;
 
 
     //inputactions from the action map
     public PlayerInput playerInput;
     public PlayerInput.OnFootActions onFoot;
+    public AudioSource source;
 
     //initialize
+
     private void Start()
     {
         rb = GetComponent<Rigidbody>();
@@ -40,7 +53,10 @@ public class InputManager : MonoBehaviour
 
     private void Update()
     {
+        
         CheckGround();
+
+        timer += Time.deltaTime;
 
         //if not moving && isSprinting => no longer sprinting
         if (rb.linearVelocity.x == 0 && rb.linearVelocity.z == 0 && isSprinting)
@@ -104,6 +120,7 @@ public class InputManager : MonoBehaviour
     }
     private void LateUpdate()
     {
+        
         //this is gonna be so unoptimised.....
         if (isWalking)
         {
@@ -173,6 +190,7 @@ public class InputManager : MonoBehaviour
     //physics related stuff like player movement into fixedupdate
     private void FixedUpdate()
     {
+        
         MovePlayer();
     }
 
@@ -239,6 +257,52 @@ public class InputManager : MonoBehaviour
         Vector3 direction = transform.right * moveInput.x + transform.forward * moveInput.y;
         direction.Normalize();
         rb.linearVelocity = new Vector3(direction.x * moveSpeed, rb.linearVelocity.y, direction.z * moveSpeed);
+
+
+        if ((moveInput.x!=0||moveInput.y!=0)&&isSprinting)
+        {
+
+            int rand = UnityEngine.Random.Range(0, 2);
+
+            switch (rand)
+            {
+                case 0:
+
+                    if (timer < 0.3f)
+                    {
+
+                        break;
+                    }
+                    source.clip = plop1;
+                    source.Play();
+                    timer = 0;
+                    break;
+
+                case 1:
+                    if (timer < 0.3f)
+                    {
+
+                        break;
+                    }
+                    source.clip = plop2;
+                    source.Play();
+                    timer = 0;
+                    break;
+                case 2:
+
+                    if (timer < 0.3f)
+                    {
+
+                        break;
+                    }
+                    source.clip = plop3;
+                    source.Play();
+                    timer = 0;
+                    break;
+                
+            }
+        }
+
     }
     
     public void CheckGround()

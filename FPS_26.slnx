@@ -1,10 +1,14 @@
 ﻿<Solution>
   <Project Path="UniGLTF.csproj" />
+  <Project Path="PhotonUnityNetworking.csproj" />
   <Project Path="UniGLTF.Editor.csproj" />
   <Project Path="Assembly-CSharp.csproj" />
   <Project Path="UniGLTF.Utils.csproj" />
   <Project Path="UniGLTF.Tests.csproj" />
+  <Project Path="PhotonUnityNetworking.Demos.csproj" />
+  <Project Path="PhotonRealtime.csproj" />
   <Project Path="UniVRM.Editor.csproj" />
+  <Project Path="PhotonUnityNetworking.Utilities.csproj" />
   <Project Path="VRM.csproj" />
   <Project Path="SpringBoneJobs.csproj" />
   <Project Path="UniHumanoid.csproj" />
@@ -12,12 +16,21 @@
   <Project Path="Assembly-CSharp-firstpass.csproj" />
   <Project Path="ChatChannelSample.csproj" />
   <Project Path="Assembly-CSharp-Editor.csproj" />
+  <Project Path="Blocks.Sessions.Common.csproj" />
   <Project Path="MToon.csproj" />
+  <Project Path="PunDemos.DemoHubEditor.csproj" />
+  <Project Path="PhotonUnityNetworking.Editor.csproj" />
+  <Project Path="PhotonChat.csproj" />
+  <Project Path="PhotonUnityNetworking.Utilities.PhotonPlayer.Editor.csproj" />
   <Project Path="UniHumanoid.Editor.Tests.csproj" />
   <Project Path="UniHumanoid.Editor.csproj" />
+  <Project Path="Blocks.Sessions.csproj" />
   <Project Path="MToon.Editor.csproj" />
   <Project Path="VRM.Samples.Editor.Tests.csproj" />
+  <Project Path="PunDemos.DemoSlotcarEditor.csproj" />
+  <Project Path="PhotonUnityNetworking.Utilities.Culling.Editor.csproj" />
   <Project Path="UniGLTF.UniUnlit.csproj" />
   <Project Path="ChatChannelSample.Editor.csproj" />
+  <Project Path="Blocks.Common.csproj" />
   <Project Path="UniGLTF.UniUnlit.Editor.csproj" />
 </Solution>

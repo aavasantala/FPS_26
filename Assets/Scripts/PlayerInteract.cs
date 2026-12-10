@@ -1,9 +1,13 @@
+using Photon.Pun;
+using System.Globalization;
 using System.Net;
+using Unity.Netcode;
 using Unity.VisualScripting;
 using UnityEngine;
 
-public class PlayerInteract : MonoBehaviour
+public class PlayerInteract : MonoBehaviourPun
 {
+    public PlayerInput input;
 
     private Camera cam;
     [SerializeField]
@@ -20,22 +24,26 @@ public class PlayerInteract : MonoBehaviour
     private float timer;
     private float reloadTime = 1.5f;
 
-    PlayerInput input;
+    
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         cam = GetComponent<PlayerLook>().cam;
+        input = GetComponent<PlayerInput>();
     }
+
+
 
     private void OnEnable()
     {
-        input = GetComponent<PlayerInput>();
+        
     }
 
     // Update is called once per frame
     void Update()
     {
+        
         Ray ray = new Ray(cam.transform.position, cam.transform.forward);
 
         if (timer > 0)
@@ -53,14 +61,18 @@ public class PlayerInteract : MonoBehaviour
 
     public void OnShoot()
     {
+        if (!photonView.IsMine)
+        {
+            return;
+        }
         if (!canShoot)
         {
             return;
         }
         Vector3 rot = new Vector3(0, 0, 0);
-        GameObject bullet = GameObject.Instantiate(bulletPre,bulletSpawn.position,Quaternion.Euler(rot),GameObject.FindGameObjectWithTag("BulletHolder").transform);
+        GameObject bullet = PhotonNetwork.Instantiate(bulletPre.name,bulletSpawn.position,Quaternion.Euler(rot));
         bullet.layer = bulletSpawn.gameObject.layer;
-        bullet.GetComponent<Rigidbody>().AddForce(bulletSpawn.forward * bulletSpeed, ForceMode.Impulse);
+        //bullet.GetComponent<Rigidbody>().AddForce(bulletSpawn.forward * bulletSpeed, ForceMode.Impulse);
         Debug.Log(bullet.layer);
         timer = 1;
     }

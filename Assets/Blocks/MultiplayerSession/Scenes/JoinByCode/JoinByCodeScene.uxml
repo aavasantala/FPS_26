@@ -1,0 +1,9 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:Template name="CurrentSession" src="project://database/Assets/Blocks/CommonSession/UI/CurrentSession.uxml?fileID=9197481963319205126&amp;guid=6a55f10912d74d3449f68f82c91df9d2&amp;type=3#CurrentSession"/>
+    <ui:Template name="JoinSessionByCode" src="project://database/Assets/Blocks/MultiplayerSession/UI/JoinSessionByCode.uxml?fileID=9197481963319205126&amp;guid=420e22b2b75d36946ada66636dd40a20&amp;type=3#JoinSessionByCode"/>
+    <ui:VisualElement data-source="../../Settings/SessionSettings.asset?fileID=11400000&amp;guid=0bf4e1684added44da254017c7fc41b2&amp;type=2#SessionSettings" class="blocks-debug-menu">
+        <ui:Image source="project://database/Assets/Samples/Vivox/16.13.0/Chat%20Channel%20Sample/Assets/ChatChannelSample/Textures/UI/Shared/background.png?fileID=2800000&amp;guid=f6b106ce8c0c143529db1802d3ff9e4e&amp;type=3#background" name="Image" tint-color="rgb(255, 190, 215)" style="position: absolute;"/>
+        <ui:Instance template="JoinSessionByCode" class="blocks-element--space-right"/>
+        <ui:Instance template="CurrentSession"/>
+    </ui:VisualElement>
+</ui:UXML>

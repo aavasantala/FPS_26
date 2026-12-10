@@ -98,6 +98,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bullet
   rb: {fileID: 955177980604258499}
+  cam: {fileID: 0}
+  smokePre: {fileID: 1300277014194816153, guid: 479be9f6989bdff4d93b230b2ae6b8eb, type: 3}
 --- !u!1001 &7445397430964069856
 PrefabInstance:
   m_ObjectHideFlags: 0

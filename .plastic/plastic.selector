@@ -1,4 +1,0 @@
-repository "FPS/FPS@5772772267381@cloud"
-  path "/"
-    br "/main"
-    co "/main"

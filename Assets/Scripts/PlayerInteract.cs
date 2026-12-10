@@ -30,7 +30,7 @@ public class PlayerInteract : MonoBehaviourPun
     void Start()
     {
         cam = GetComponent<PlayerLook>().cam;
-        input = GetComponent<PlayerInput>();
+        //input = GetComponent<PlayerInput>();
     }
 
 

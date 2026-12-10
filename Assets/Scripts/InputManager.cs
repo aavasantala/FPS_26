@@ -48,7 +48,7 @@ public class InputManager : MonoBehaviour
     private void Start()
     {
         rb = GetComponent<Rigidbody>();
-        playerInput = GetComponent<PlayerInput>();
+        //playerInput = GetComponent<PlayerInput>();
     }
 
     private void Update()

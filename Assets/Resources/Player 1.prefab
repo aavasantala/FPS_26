@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8074324267641662638}
   - component: {fileID: 2356579365906612764}
+  - component: {fileID: 2436362967118459591}
   m_Layer: 11
   m_Name: Spine
   m_TagString: Untagged
@@ -49,6 +50,28 @@ MonoBehaviour:
   m_SynchronizeRotation: 1
   m_SynchronizeScale: 0
   m_UseLocal: 1
+--- !u!114 &2436362967118459591
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 26079605324670479}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa584fbee541324448dd18d8409c7a41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PhotonUnityNetworking::Photon.Pun.PhotonView
+  ObservedComponentsFoldoutOpen: 1
+  Group: 0
+  prefixField: -1
+  Synchronization: 3
+  OwnershipTransfer: 0
+  observableSearch: 2
+  ObservedComponents: []
+  sceneViewId: 0
+  InstantiationId: 0
+  isRuntimeInstantiated: 0
 --- !u!1 &27223877939501784
 GameObject:
   m_ObjectHideFlags: 0
@@ -1150,6 +1173,7 @@ MonoBehaviour:
   look: {fileID: 569374328148540744}
   interact: {fileID: 2325723359749350247}
   nameText: {fileID: 4283771081028391273}
+  ui: {fileID: 9137143259288953885}
   model: {fileID: 4229836070046284362}
   gun: {fileID: 4931722824714464497}
 --- !u!136 &2337975692210659459
@@ -1285,6 +1309,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
   health: 0
   change: {fileID: 1444991322169514630}
+  spawnPoints:
+  - {fileID: 3603895936372011478, guid: 657be4250dcfc0845990033b8b86be60, type: 3}
+  - {fileID: 4150114498018708930, guid: db627aad6862f47428306b9ec955c96e, type: 3}
+  - {fileID: 7713776765888866192, guid: 34d7eecdd20ed7748ae1889885f7e2c2, type: 3}
+  - {fileID: 2299096418284511520, guid: 24e2f596d8f71934aa1f9834a38b5a18, type: 3}
+  - {fileID: 8346592996963864601, guid: 9dbff82e0d1fc1f4c8681ec476909c94, type: 3}
+  - {fileID: 5734240421977503897, guid: 13ef4ba5033951b43a8ef5f6cc8f0f72, type: 3}
+  - {fileID: 7554135776412707717, guid: c215e5e3f27c17e42885523dc5b3c139, type: 3}
+  - {fileID: 1913653772418675969, guid: 3999c51e1d90e5844a48ccefd93fc7f3, type: 3}
+  - {fileID: 3979012232035531382, guid: 0cab6309499d146418d897cc99c1d344, type: 3}
+  - {fileID: 5357084727024155562, guid: ade616d4513b91a4fa5927595cfc2ebf, type: 3}
+  - {fileID: 3485221594999550420, guid: 2bd87b5417f6e52449cddc57309ea0cf, type: 3}
+  - {fileID: 6867633332726638046, guid: 153ee80b43e9a6d47a7651244d0ebfd3, type: 3}
+  room: {fileID: 8508577296583977602, guid: d0f24123a51f43f498b898ad46e8c119, type: 3}
 --- !u!114 &569374328148540744
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1300,6 +1338,8 @@ MonoBehaviour:
   spine: {fileID: 8074324267641662638}
   mouseSensitivity: 15
   cam: {fileID: 1220188674903984568}
+  newRot: 0
+  newRote: {x: 0, y: 0, z: 0, w: 0}
 --- !u!114 &2325723359749350247
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1348,14 +1388,16 @@ MonoBehaviour:
   ObservedComponentsFoldoutOpen: 1
   Group: 0
   prefixField: -1
-  Synchronization: 3
+  Synchronization: 1
   OwnershipTransfer: 0
   observableSearch: 2
   ObservedComponents:
+  - {fileID: 569374328148540744}
   - {fileID: -7249596241389379479}
   - {fileID: 1163762586885493688}
   - {fileID: 6701817637894034252}
   - {fileID: 2356579365906612764}
+  - {fileID: 0}
   sceneViewId: 0
   InstantiationId: 0
   isRuntimeInstantiated: 0
@@ -1372,7 +1414,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PhotonUnityNetworking::Photon.Pun.PhotonTransformView
   m_SynchronizePosition: 1
-  m_SynchronizeRotation: 1
+  m_SynchronizeRotation: 0
   m_SynchronizeScale: 1
   m_UseLocal: 1
 --- !u!114 &1163762586885493688

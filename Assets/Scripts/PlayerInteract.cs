@@ -72,6 +72,7 @@ public class PlayerInteract : MonoBehaviourPun
         Vector3 rot = new Vector3(0, 0, 0);
         GameObject bullet = PhotonNetwork.Instantiate(bulletPre.name,bulletSpawn.position,Quaternion.Euler(rot));
         bullet.layer = bulletSpawn.gameObject.layer;
+        
         //bullet.GetComponent<Rigidbody>().AddForce(bulletSpawn.forward * bulletSpeed, ForceMode.Impulse);
         Debug.Log(bullet.layer);
         timer = 1;

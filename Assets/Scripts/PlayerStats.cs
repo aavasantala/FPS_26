@@ -1,22 +1,36 @@
 using TMPro;
 using UnityEngine;
 using Photon.Pun;
+using Photon;
+using Unity.VisualScripting;
+using Hashtable = ExitGames.Client.Photon.Hashtable;
+using Photon.Realtime;
 
 public class PlayerStats : MonoBehaviourPun
 {
     [SerializeField]
-    private float health;
+    private float health=100;
     private float healthBefore;
 
     [SerializeField]
     UIChange change;
 
+    public Transform[] spawnPoints;
+
+    public RoomManager room;
+    Player hitOwner;
+
 
     [PunRPC]
-    public void RPC_TakeDamage(int damage)
+    public void RPC_TakeDamage(int damage, Photon.Realtime.Player lastHit)
     {
-        health = Mathf.Max(0, health -= damage);
+
+        health -= damage;
+        hitOwner = lastHit;
+        
         change.OnHealthChange(health);
+        
+        
     }
 
     // Update is called once per frame
@@ -31,46 +45,47 @@ public class PlayerStats : MonoBehaviourPun
         {
             health = 0f;
             PlayerDie();
+            
         }
 
-        if (health != healthBefore)
-        {
-            change.OnHealthChange(health);
-
-        }
-        healthBefore = health;
+        
     }
 
     private void OnEnable()
     {
+        if (!photonView.IsMine)
+        {
+            return;
+        }
         health = 100f;
-        healthBefore = health;
     }
 
     void PlayerDie()
     {
         //die
         Debug.Log("You died");
-        Application.Quit();
+
+        Hashtable hash = new Hashtable();
+        hash.Add("Kills", 1);
+        hitOwner.SetCustomProperties(hash);
+        int rand=Random.Range(0,spawnPoints.Length);
+
+        photonView.gameObject.transform.position = spawnPoints[rand].position;
+        health = 100;
+        change.OnHealthChange(health);
+
     }
-
-
-    private void OnCollisionEnter(Collision collision)
-    {
-        if (collision.gameObject.CompareTag("exp"))
-        {
-            transform.GetComponent<PhotonView>().RPC("RPC_TakeDamage",RpcTarget.All, 20);
-        }
-    }
-
+    
     private void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.CompareTag("exp"))
         {
             if (photonView.IsMine)
             {
-                RPC_TakeDamage(20);
+                var lastHit = other.GetComponent<PhotonView>().Owner;
+                transform.GetComponent<PhotonView>().RPC("RPC_TakeDamage", RpcTarget.All, 20,lastHit);
             }
+            
         }
     }
 }

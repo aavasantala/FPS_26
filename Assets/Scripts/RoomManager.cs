@@ -1,5 +1,8 @@
 using UnityEngine;
 using Photon.Pun;
+using Photon;
+using System.Collections;
+using Hashtable = ExitGames.Client.Photon.Hashtable;
 
 public class RoomManager : MonoBehaviourPunCallbacks
 {
@@ -44,10 +47,36 @@ public class RoomManager : MonoBehaviourPunCallbacks
     {
         Debug.Log("joined");
 
-        int rand=Random.Range(0,players.Length);
-        int spawnRand=Random.Range(0,spawnPoints.Length);
-        PhotonNetwork.Instantiate(players[rand].name, spawnPoints[spawnRand].position, Quaternion.identity);
+        SpawnPlayer();
+        
+
+    }
+
+    public void SpawnPlayer()
+    {
+
+        if (PhotonNetwork.LocalPlayer != null)
+        {
+            PhotonNetwork.DestroyPlayerObjects(PhotonNetwork.LocalPlayer);
+        }
+        
+        int rand = Random.Range(0, players.Length);
+        int spawnRand = Random.Range(0, spawnPoints.Length);
+        GameObject currpl = PhotonNetwork.Instantiate(players[rand].name, spawnPoints[spawnRand].position, Quaternion.identity);
+        
+        
+        InitiatePlayer();
+    }
+
+
+
+    public void InitiatePlayer()
+    {
+        
         camera.SetActive(false);
         PhotonNetwork.LocalPlayer.NickName = currentName;
+        Hashtable hash=new Hashtable();
+        PhotonNetwork.SetPlayerCustomProperties(hash);
     }
+    
 }

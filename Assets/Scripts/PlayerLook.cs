@@ -1,17 +1,39 @@
-using Unity.Netcode;
+
+using Photon;
+using Photon.Pun;
+using Photon.Realtime;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using Photon.Pun;
+using Hashtable = ExitGames.Client.Photon.Hashtable;
 
 
-public class PlayerLook : MonoBehaviourPun
+public class PlayerLook : MonoBehaviourPun, IPunObservable
 {
+
     public Transform spine;
     public float mouseSensitivity=15f;
     public Camera cam;
-
-    private float xRotation = 0f;
+    public float newRot;
+    private float xRotation;
     private Vector2 lookInput;
+
+
+    public Quaternion newRote;
+    public void OnPhotonSerializeView(PhotonStream stream, PhotonMessageInfo info)
+    {
+        if (stream.IsWriting)
+        {
+            
+            stream.SendNext(spine.localRotation);
+            
+        }
+        else
+        {
+            
+             newRote= (Quaternion)stream.ReceiveNext();
+            
+        }
+    }
 
     private void Start()
     {
@@ -25,7 +47,7 @@ public class PlayerLook : MonoBehaviourPun
 
 
 
-        
+        xRotation = 0f;
     }
 
 
@@ -39,10 +61,15 @@ public class PlayerLook : MonoBehaviourPun
 
     private void LateUpdate()
     {
-
+        if (photonView.IsMine)
+        {
+            photonView.RPC("RPC_UpdateBones", RpcTarget.All, xRotation);
+        }
+        else
+        {
+            spine.localRotation = Quaternion.RotateTowards(spine.localRotation, newRote, 7200f*Time.deltaTime);
+        }
         
-        float newRot = Mathf.Clamp(xRotation, -50f, 50f);
-        spine.localRotation = Quaternion.Euler(newRot, 0f, 0f);
     }
 
     public void OnLook(InputValue value)
@@ -62,15 +89,23 @@ public class PlayerLook : MonoBehaviourPun
 
             xRotation -= mouseY;
             xRotation = Mathf.Clamp(xRotation, -80f, 80f);
-
+            
             
             cam.transform.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
             
             transform.Rotate(Vector3.up * mouseX);
+            
 
-            float newRot = Mathf.Clamp(xRotation, -50f, 50f);
-            spine.localRotation = Quaternion.Euler(newRot, 0f, 0f);
         }
+        
+    }
+
+    
+    [PunRPC]
+    private void RPC_UpdateBones(float xRot)
+    {
+        spine.localRotation = Quaternion.Euler(xRot, 0f, 0f);
+        
         
     }
 }

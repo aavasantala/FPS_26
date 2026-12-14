@@ -232,22 +232,22 @@ public class InputManager : MonoBehaviour
     //change size when crouching
     void OnCrouch()
     {
-        crouching = !crouching;
+        //crouching = !crouching;
 
-        if (crouching)
-        {
-            transform.localScale = new Vector3(transform.localScale.x, 0.5f, transform.localScale.z);
-            moveSpeed = defaultMoveSpeed-0.5f;
-            if (isSprinting)
-            {
-                isSprinting = false;
-            }
-        }
-        else
-        {
-            transform.localScale = new Vector3(transform.localScale.x, 1f, transform.localScale.z);
-            moveSpeed = defaultMoveSpeed;
-        }
+        //if (crouching)
+        //{
+        //    transform.localScale = new Vector3(transform.localScale.x, 0.5f, transform.localScale.z);
+        //    moveSpeed = defaultMoveSpeed-0.5f;
+        //    if (isSprinting)
+        //    {
+        //        isSprinting = false;
+        //    }
+        //}
+        //else
+        //{
+        //    transform.localScale = new Vector3(transform.localScale.x, 1f, transform.localScale.z);
+        //    moveSpeed = defaultMoveSpeed;
+        //}
     }
 
     //get moveinput from the playerinput and do some stuff with it, honestly i'm not sure what

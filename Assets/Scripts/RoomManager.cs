@@ -13,6 +13,11 @@ public class RoomManager : MonoBehaviourPunCallbacks
     public GameObject camera;
 
     private string currentName;
+    public UIChange changeUi;
+
+    public GameObject currpl;
+
+    public bool isNew = true;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -46,10 +51,15 @@ public class RoomManager : MonoBehaviourPunCallbacks
     public override void OnJoinedRoom()
     {
         Debug.Log("joined");
-
+        isNew = true;
         SpawnPlayer();
         
 
+    }
+
+    public override void OnLeftRoom()
+    {
+        changeUi.RemoveLabel(PhotonNetwork.LocalPlayer.UserId);
     }
 
     public void SpawnPlayer()
@@ -62,7 +72,7 @@ public class RoomManager : MonoBehaviourPunCallbacks
         
         int rand = Random.Range(0, players.Length);
         int spawnRand = Random.Range(0, spawnPoints.Length);
-        GameObject currpl = PhotonNetwork.Instantiate(players[rand].name, spawnPoints[spawnRand].position, Quaternion.identity);
+        currpl = PhotonNetwork.Instantiate(players[rand].name, spawnPoints[spawnRand].position, Quaternion.identity);
         
         
         InitiatePlayer();
@@ -77,6 +87,19 @@ public class RoomManager : MonoBehaviourPunCallbacks
         PhotonNetwork.LocalPlayer.NickName = currentName;
         Hashtable hash=new Hashtable();
         PhotonNetwork.SetPlayerCustomProperties(hash);
+
+        if (isNew)
+        {
+            changeUi.AddLabel(currentName, PhotonNetwork.LocalPlayer.UserId);
+        }
+        
+    }
+
+    public void Die(GameObject player)
+    {
+        isNew = false;
+        //PhotonNetwork.Destroy(player);
+        SpawnPlayer();
     }
     
 }

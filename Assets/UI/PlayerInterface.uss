@@ -4,5 +4,9 @@
     color: rgb(68, 138, 255);
 }
 
+.name-label {
+    -unity-font-style: bold;
+}
+
 Image#Health {
 }

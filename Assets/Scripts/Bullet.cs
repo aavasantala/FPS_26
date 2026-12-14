@@ -75,7 +75,7 @@ public class Bullet : MonoBehaviourPun
                 break;
             }
         }
-        gameObject.transform.rotation = cam.transform.rotation;
+        
         Debug.Log(gameObject.layer);
 
         gameObject.GetComponent<Rigidbody>().AddForce(gameObject.transform.forward * bulletSpeed, ForceMode.Impulse);

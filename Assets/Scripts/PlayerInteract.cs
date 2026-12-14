@@ -24,6 +24,8 @@ public class PlayerInteract : MonoBehaviourPun
     private float timer;
     private float reloadTime = 1.5f;
 
+    GameObject object1;
+
     
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -31,6 +33,10 @@ public class PlayerInteract : MonoBehaviourPun
     {
         cam = GetComponent<PlayerLook>().cam;
         //input = GetComponent<PlayerInput>();
+        if (photonView.IsMine)
+        {
+            bulletSpawn = transform.Find("Main Camera/Bullet");
+        }
     }
 
 
@@ -44,7 +50,7 @@ public class PlayerInteract : MonoBehaviourPun
     void Update()
     {
         
-        Ray ray = new Ray(cam.transform.position, cam.transform.forward);
+        
 
         if (timer > 0)
         {
@@ -69,8 +75,8 @@ public class PlayerInteract : MonoBehaviourPun
         {
             return;
         }
-        Vector3 rot = new Vector3(0, 0, 0);
-        GameObject bullet = PhotonNetwork.Instantiate(bulletPre.name,bulletSpawn.position,Quaternion.Euler(rot));
+        
+        GameObject bullet = PhotonNetwork.Instantiate(bulletPre.name,bulletSpawn.position,bulletSpawn.rotation);
         bullet.layer = bulletSpawn.gameObject.layer;
         
         //bullet.GetComponent<Rigidbody>().AddForce(bulletSpawn.forward * bulletSpeed, ForceMode.Impulse);

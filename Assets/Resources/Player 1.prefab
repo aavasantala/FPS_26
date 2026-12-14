@@ -10,7 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 8074324267641662638}
   - component: {fileID: 2356579365906612764}
-  - component: {fileID: 2436362967118459591}
+  - component: {fileID: 1546327679006991685}
+  - component: {fileID: 9111911502136773163}
   m_Layer: 11
   m_Name: Spine
   m_TagString: Untagged
@@ -50,7 +51,34 @@ MonoBehaviour:
   m_SynchronizeRotation: 1
   m_SynchronizeScale: 0
   m_UseLocal: 1
---- !u!114 &2436362967118459591
+--- !u!54 &1546327679006991685
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 26079605324670479}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!114 &9111911502136773163
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -59,19 +87,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 26079605324670479}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aa584fbee541324448dd18d8409c7a41, type: 3}
+  m_Script: {fileID: 11500000, guid: 64179f3720bbfe947b7724caa67b7c1d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PhotonUnityNetworking::Photon.Pun.PhotonView
-  ObservedComponentsFoldoutOpen: 1
-  Group: 0
-  prefixField: -1
-  Synchronization: 3
-  OwnershipTransfer: 0
-  observableSearch: 2
-  ObservedComponents: []
-  sceneViewId: 0
-  InstantiationId: 0
-  isRuntimeInstantiated: 0
+  m_EditorClassIdentifier: PhotonUnityNetworking::Photon.Pun.PhotonRigidbodyView
+  m_SynchronizeVelocity: 0
+  m_SynchronizeAngularVelocity: 1
+  m_TeleportEnabled: 0
+  m_TeleportIfDistanceGreaterThan: 3
 --- !u!1 &27223877939501784
 GameObject:
   m_ObjectHideFlags: 0
@@ -1238,7 +1260,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
-  m_Actions: {fileID: -944628639613478452, guid: 43faaaea08ac9c94fa57cc0b38e4a6e9, type: 3}
+  m_Actions: {fileID: 0}
   m_NotificationBehavior: 0
   m_UIInputModule: {fileID: 0}
   m_DeviceLostEvent:
@@ -1323,6 +1345,8 @@ MonoBehaviour:
   - {fileID: 3485221594999550420, guid: 2bd87b5417f6e52449cddc57309ea0cf, type: 3}
   - {fileID: 6867633332726638046, guid: 153ee80b43e9a6d47a7651244d0ebfd3, type: 3}
   room: {fileID: 8508577296583977602, guid: d0f24123a51f43f498b898ad46e8c119, type: 3}
+  killCount: 0
+  roomManager: {fileID: 8508577296583977602, guid: d0f24123a51f43f498b898ad46e8c119, type: 3}
 --- !u!114 &569374328148540744
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1339,7 +1363,9 @@ MonoBehaviour:
   mouseSensitivity: 15
   cam: {fileID: 1220188674903984568}
   newRot: 0
+  rb: {fileID: 0}
   newRote: {x: 0, y: 0, z: 0, w: 0}
+  bodyRot: {x: 0, y: 0, z: 0, w: 0}
 --- !u!114 &2325723359749350247
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1397,7 +1423,7 @@ MonoBehaviour:
   - {fileID: 1163762586885493688}
   - {fileID: 6701817637894034252}
   - {fileID: 2356579365906612764}
-  - {fileID: 0}
+  - {fileID: 9111911502136773163}
   sceneViewId: 0
   InstantiationId: 0
   isRuntimeInstantiated: 0

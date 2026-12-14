@@ -1205,7 +1205,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   players:
-  - {fileID: 2716976498244337198, guid: 5fa79cc3f8a5b244c92e15845250c05f, type: 3}
+  - {fileID: 2419190686989122639, guid: b1fc3203f9d204a45a32bd009af74c27, type: 3}
   - {fileID: 2419190686989122639, guid: b1fc3203f9d204a45a32bd009af74c27, type: 3}
   spawnPoints:
   - {fileID: 3603895936372011478, guid: 657be4250dcfc0845990033b8b86be60, type: 3}
@@ -1222,6 +1222,7 @@ MonoBehaviour:
   - {fileID: 6867633332726638046, guid: 153ee80b43e9a6d47a7651244d0ebfd3, type: 3}
   roomCode: Map1
   camera: {fileID: 302255218267221787}
+  currpl: {fileID: 0}
 --- !u!1 &8160073951560233764
 GameObject:
   m_ObjectHideFlags: 0
